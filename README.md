@@ -2,6 +2,8 @@
 
 Crafted Icons is a browser gallery for custom icons used in Notion and other documents. The initial collection preserves the six original physics designs.
 
+[Open the live gallery](https://galvanixer.github.io/crafted-icons/).
+
 ## Run locally
 
 From the project directory:
