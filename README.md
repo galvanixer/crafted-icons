@@ -16,6 +16,8 @@ Open [the local gallery](http://127.0.0.1:8000/). Search an icon and choose a co
 
 For a Notion page icon, choose a preset colour and click **Copy PNG URL**. In Notion, click the page icon or **Add icon**, open **Upload**, and paste the link. The hosted PNG is transparent, 280 × 280 pixels, and uses the selected **Original** or **Small (Notion)** style.
 
+To save the icon as a workspace emoji, check **Add to workspace emoji library**, click **Copy emoji name** on the same gallery card, and paste the name into Notion’s **Emoji name** field before saving.
+
 For a custom hex colour, download a PNG and upload it in Notion, or use **Copy PNG** with **Include icon name when copying PNG** turned off.
 
 Choose **Small (Notion)** for icons displayed at row size. The QMC Algorithm uses wider worldlines and larger worm endpoints, the Polaron uses fewer and larger dots, and the hopping arcs are taller. **Original** exports the source artwork.

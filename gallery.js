@@ -77,9 +77,14 @@ function createCard(icon) {
   card.querySelector(".desc").textContent = icon.desc;
   const [copy, copyPngUrl, copySvgUrl, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
   const status = card.querySelector(".status");
+  const copyEmojiName = document.createElement("button");
+  copyEmojiName.type = "button";
+  copyEmojiName.textContent = "Copy emoji name";
+  copyPngUrl.after(copyEmojiName);
 
   for (const [button, action] of [
     [copy, "Copy PNG"], [copyPngUrl, "Copy PNG URL"],
+    [copyEmojiName, "Copy emoji name"],
     [copySvgUrl, "Copy SVG URL"], [copySvg, "Copy SVG markup"],
     [downloadPng, "Download PNG"], [downloadSvg, "Download SVG"],
   ]) {
@@ -133,6 +138,16 @@ function createCard(icon) {
       }
     });
   }
+
+  copyEmojiName.addEventListener("click", async () => {
+    const name = iconName(icon);
+    try {
+      await navigator.clipboard.writeText(name);
+      showStatus(status, `Copied ${name}. Paste it into Notion’s Emoji name field.`);
+    } catch {
+      showStatus(status, `Emoji name: ${name}`);
+    }
+  });
 
   copySvg.addEventListener("click", async () => {
     const markup = svg(icon);
