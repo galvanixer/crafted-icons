@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crafted Icons</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script defer src="icons.js?v=5"></script>
-  <script defer src="gallery.js?v=8"></script>
+  <script defer src="gallery.js?v=9"></script>
 </head>
 <body>
   <main>
@@ -79,7 +79,10 @@
   <template id="icon-card">
     <article class="card">
       <div class="art" aria-hidden="true"></div>
-      <div class="name"></div>
+      <div class="card-heading">
+        <div class="name"></div>
+        <button class="favorite-toggle" type="button"></button>
+      </div>
       <div class="desc"></div>
       <div class="buttons">
         <button class="primary" type="button">Copy PNG</button>

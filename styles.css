@@ -129,6 +129,27 @@ input[type=color] {
   font-weight:600;
 }
 
+.card-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.favorite-toggle {
+  flex:none;
+  width:32px;
+  height:32px;
+  padding:0;
+  font-size:20px;
+  line-height:1;
+}
+
+.favorite-toggle[aria-pressed=true] {
+  color:var(--violet);
+  color:light-dark(var(--violet),#B8A7FF);
+}
+
 .desc {
   font-size:13px;
   opacity:.8;
@@ -245,6 +266,11 @@ main {
   color: white;
   background: var(--violet);
   border-color: var(--violet);
+}
+
+.categories button[data-category="favorites"] {
+  font-size:16px;
+  line-height:1;
 }
 
 .categories span {

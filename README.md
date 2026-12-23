@@ -20,6 +20,8 @@ Use **Palette** to choose **Default**, **Dark2_8**, or **Productivity Pad**. Cha
 
 The gallery remembers your palette, icon colour, and PNG size in the browser you use to open it.
 
+Click the star on an icon to save it in this browser. The star beside **All** filters the gallery to your saved icons.
+
 For a Notion page icon, click **Copy SVG**, open the page icon picker’s **Upload** tab, and paste the data URL.
 
 For a custom hex colour, download a PNG and upload it in Notion, or use **Copy PNG** with **Include icon name when copying PNG** turned off.

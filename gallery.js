@@ -12,6 +12,9 @@ const iconStyle = document.getElementById("icon-style");
 const includeName = document.getElementById("include-name");
 let colour = defaultColour;
 let selectedCategory = "all";
+const favorites = new Set(
+  icons.filter((icon) => readPreference(`favorite-${icon.key}`) === "true").map((icon) => icon.key)
+);
 
 function readPreference(name) {
   try {
@@ -99,8 +102,31 @@ function createCard(icon) {
   art.innerHTML = svg(icon);
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
-  const [copy, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
+  const favorite = card.querySelector(".favorite-toggle");
+  const [copy, copySvg, downloadPng, downloadSvg] = card.querySelectorAll(".buttons button");
   const status = card.querySelector(".status");
+
+  favorite.setAttribute("aria-label", `Favorite ${icon.name}`);
+  function updateStar() {
+    const starred = favorites.has(icon.key);
+    favorite.textContent = starred ? "★" : "☆";
+    favorite.title = starred ? "Remove from Favorites" : "Add to Favorites";
+    favorite.setAttribute("aria-pressed", String(starred));
+  }
+  updateStar();
+  favorite.addEventListener("click", () => {
+    const starred = !favorites.has(icon.key);
+    if (starred) favorites.add(icon.key);
+    else favorites.delete(icon.key);
+    savePreference(`favorite-${icon.key}`, String(starred));
+
+    if (selectedCategory === "favorites") {
+      render();
+      categoryFilter.querySelector('[data-category="favorites"]').focus();
+    } else {
+      updateStar();
+    }
+  });
 
   for (const [button, action] of [
     [copy, "Copy PNG"], [copySvg, "Copy SVG"],
@@ -187,14 +213,19 @@ function render() {
   const matches = icons.filter((icon) =>
     `${icon.name} ${icon.key} ${icon.desc} ${categoryNames.get(categoryOf(icon))}`.toLowerCase().includes(query)
   );
-  const inCategory = (id) => matches.filter((icon) => id === "all" || categoryOf(icon) === id);
+  const inCategory = (id) => {
+    if (id === "all") return matches;
+    if (id === "favorites") return matches.filter((icon) => favorites.has(icon.key));
+    return matches.filter((icon) => categoryOf(icon) === id);
+  };
   const shown = inCategory(selectedCategory);
   count.textContent = `${shown.length} of ${icons.length} icons · ${colour}`;
 
   // The number on each category follows the search, so matches elsewhere stay visible.
   for (const button of categoryFilter.children) {
     button.setAttribute("aria-pressed", String(button.dataset.category === selectedCategory));
-    button.querySelector("span").textContent = inCategory(button.dataset.category).length;
+    const tally = button.querySelector("span");
+    if (tally) tally.textContent = inCategory(button.dataset.category).length;
   }
 
   if (shown.length) {
@@ -204,6 +235,10 @@ function render() {
       if (members.length) sections.push(createSection(name, members));
     }
     gallery.replaceChildren(...sections);
+  } else if (selectedCategory === "favorites") {
+    const message = document.createElement("p");
+    message.textContent = favorites.size ? "No matching favorites." : "Star an icon to add it here.";
+    gallery.replaceChildren(message);
   } else {
     const isEmpty = selectedCategory !== "all" && !icons.some((icon) => categoryOf(icon) === selectedCategory);
     const place = selectedCategory === "all" ? "" : ` in ${categoryNames.get(selectedCategory)}`;
@@ -268,11 +303,17 @@ function renderSwatches() {
   swatches.replaceChildren(...buttons);
 }
 
-for (const [id, name] of [["all", "All"], ...categoryNames]) {
+for (const [id, name] of [["all", "All"], ["favorites", "★"], ...categoryNames]) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.category = id;
-  button.append(name, document.createElement("span"));
+  if (id === "favorites") {
+    button.textContent = name;
+    button.title = "Favorites";
+    button.setAttribute("aria-label", "Favorites");
+  } else {
+    button.append(name, document.createElement("span"));
+  }
   button.addEventListener("click", () => {
     selectedCategory = id;
     render();
