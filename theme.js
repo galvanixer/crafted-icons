@@ -13,11 +13,14 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const theme = document.getElementById("theme");
-    theme.value = root.dataset.theme ?? "system";
-    theme.addEventListener("change", () => {
-      root.dataset.theme = theme.value;
+    const activeTheme = root.dataset.theme ?? "system";
+    for (const option of theme.querySelectorAll('input[name="appearance"]')) {
+      option.checked = option.value === activeTheme;
+    }
+    theme.addEventListener("change", ({ target }) => {
+      root.dataset.theme = target.value;
       try {
-        localStorage.setItem(storageKey, theme.value);
+        localStorage.setItem(storageKey, target.value);
       } catch {
         // The choice still applies on the current page.
       }

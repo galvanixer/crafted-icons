@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crafted Icons</title>
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=19">
   <script defer src="icons.js?v=5"></script>
   <script defer src="gallery.js?v=11"></script>
 </head>
@@ -18,14 +18,32 @@
         <p>Original, physics-inspired icons for Notion and other documents.</p>
       </div>
       <div class="header-controls">
-        <label class="field">
-          Appearance
-          <select id="theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <fieldset class="appearance-control" id="theme">
+          <legend>Appearance</legend>
+          <div class="appearance-options">
+            <label class="appearance-option" title="System">
+              <input type="radio" name="appearance" value="system" checked>
+              <span class="appearance-choice">
+                <span class="appearance-icon" aria-hidden="true">◐</span>
+                <span class="appearance-label">System</span>
+              </span>
+            </label>
+            <label class="appearance-option" title="Light">
+              <input type="radio" name="appearance" value="light">
+              <span class="appearance-choice">
+                <span class="appearance-icon" aria-hidden="true">☼</span>
+                <span class="appearance-label">Light</span>
+              </span>
+            </label>
+            <label class="appearance-option" title="Dark">
+              <input type="radio" name="appearance" value="dark">
+              <span class="appearance-choice">
+                <span class="appearance-icon" aria-hidden="true">☾</span>
+                <span class="appearance-label">Dark</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
         <button id="compact-view" type="button" aria-label="Compact view" title="Compact view" aria-controls="gallery" aria-pressed="false">
           <span class="compact-view-icon" aria-hidden="true"></span>
         </button>
