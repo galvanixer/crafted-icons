@@ -72,10 +72,10 @@ function renderIconSvg(icon, style, pixels, ink) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels}" height="${pixels}" viewBox="0 0 100 100">${artwork}</svg>`;
 }
 
-function hostedSvgPath(icon, style, ink) {
-  return `svg/${style}/${ink.slice(1).toLowerCase()}/${icon.key}.svg`;
+function hostedImagePath(icon, style, ink, format) {
+  return `${format}/${style}/${ink.slice(1).toLowerCase()}/${icon.key}.${format}`;
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { hostedSvgPath, icons, presets, renderIconSvg };
+  module.exports = { hostedImagePath, icons, presets, renderIconSvg };
 }

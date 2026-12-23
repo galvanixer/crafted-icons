@@ -75,11 +75,12 @@ function createCard(icon) {
   art.style.backgroundColor = colour === "#FFFFFF" ? "#344054" : "";
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
-  const [copy, copySvgUrl, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
+  const [copy, copyPngUrl, copySvgUrl, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
   const status = card.querySelector(".status");
 
   for (const [button, action] of [
-    [copy, "Copy PNG"], [copySvgUrl, "Copy SVG URL"], [copySvg, "Copy SVG markup"],
+    [copy, "Copy PNG"], [copyPngUrl, "Copy PNG URL"],
+    [copySvgUrl, "Copy SVG URL"], [copySvg, "Copy SVG markup"],
     [downloadPng, "Download PNG"], [downloadSvg, "Download SVG"],
   ]) {
     button.setAttribute("aria-label", `${action} for ${icon.name}`);
@@ -112,20 +113,26 @@ function createCard(icon) {
     }
   });
 
-  copySvgUrl.addEventListener("click", async () => {
-    if (!presets.some(([, preset]) => preset === colour)) {
-      showStatus(status, "Choose a preset colour for a hosted SVG URL, or download this custom colour.");
-      return;
-    }
+  for (const [button, format, confirmation] of [
+    [copyPngUrl, "png", "PNG URL copied. Paste it into Notion’s Upload tab."],
+    [copySvgUrl, "svg", "SVG URL copied."],
+  ]) {
+    button.addEventListener("click", async () => {
+      if (!presets.some(([, preset]) => preset === colour)) {
+        showStatus(status, "Choose a preset colour for a hosted URL, or download this custom colour.");
+        return;
+      }
 
-    const url = new URL(hostedSvgPath(icon, iconStyle.value, colour), galleryUrl).href;
-    try {
-      await navigator.clipboard.writeText(url);
-      showStatus(status, "SVG URL copied. Paste it into Notion’s Upload tab.");
-    } catch {
-      showStatus(status, `Copy this URL: ${url}`);
-    }
-  });
+      const path = hostedImagePath(icon, iconStyle.value, colour, format);
+      const url = new URL(path, galleryUrl).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showStatus(status, confirmation);
+      } catch {
+        showStatus(status, `Copy this URL: ${url}`);
+      }
+    });
+  }
 
   copySvg.addEventListener("click", async () => {
     const markup = svg(icon);

@@ -14,7 +14,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local gallery](http://127.0.0.1:8000/). Search an icon and choose a colour. Use **Copy PNG** for a transparent image or **Copy SVG markup** for the SVG source. Browsers that support SVG images on the clipboard also receive the vector image. The **PNG** and **SVG** buttons download files.
 
-For a Notion page icon, choose a preset colour and click **Copy SVG URL**. In Notion, click the page icon or **Add icon**, open **Upload**, and paste the URL into the image URL field. The link uses the selected **Original** or **Small (Notion)** style.
+For a Notion page icon, choose a preset colour and click **Copy PNG URL**. In Notion, click the page icon or **Add icon**, open **Upload**, and paste the link. The hosted PNG is transparent, 280 × 280 pixels, and uses the selected **Original** or **Small (Notion)** style.
 
 For a custom hex colour, download a PNG and upload it in Notion, or use **Copy PNG** with **Include icon name when copying PNG** turned off.
 
@@ -26,4 +26,4 @@ Enable **Include icon name when copying PNG** to add the `crafted-…` name as p
 
 The gallery uses plain HTML, CSS, and JavaScript. Add new designs to `icons.js` with a unique key, name, description, and SVG markup in the existing 100 × 100 view box. Use `#5A3FD6` for the parts that should respond to the colour picker.
 
-After changing the icons, styles, or colour presets, run `node scripts/export-hosted-svgs.cjs` and commit the updated files in `svg/` so GitHub Pages serves the corresponding URLs.
+After changing the icons, styles, or colour presets, use Node.js and `rsvg-convert` from librsvg to run `node scripts/export-hosted-icons.cjs`. Commit the updated files in `png/` and `svg/` so GitHub Pages serves the corresponding URLs.
