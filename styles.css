@@ -76,8 +76,12 @@ input,select,button {
   padding:8px 10px;
 }
 
-input[type=color] {
+.controls :is(input,select,button),
+.page-header select {
   height:36px;
+}
+
+input[type=color] {
   width:43px;
   padding:3px;
   cursor:pointer;
