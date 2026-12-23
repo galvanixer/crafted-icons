@@ -1,5 +1,3 @@
-const galleryUrl = "https://galvanixer.github.io/crafted-icons/";
-
 const grid = document.getElementById("grid");
 const cardTemplate = document.getElementById("icon-card");
 const search = document.getElementById("q");
@@ -75,17 +73,11 @@ function createCard(icon) {
   art.style.backgroundColor = colour === "#FFFFFF" ? "#344054" : "";
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
-  const [copy, copyPngUrl, copySvgUrl, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
+  const [copy, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
   const status = card.querySelector(".status");
-  const copyEmojiName = document.createElement("button");
-  copyEmojiName.type = "button";
-  copyEmojiName.textContent = "Copy emoji name";
-  copyPngUrl.after(copyEmojiName);
 
   for (const [button, action] of [
-    [copy, "Copy PNG"], [copyPngUrl, "Copy PNG URL"],
-    [copyEmojiName, "Copy emoji name"],
-    [copySvgUrl, "Copy SVG URL"], [copySvg, "Copy SVG markup"],
+    [copy, "Copy PNG"], [copySvg, "Copy SVG"],
     [downloadPng, "Download PNG"], [downloadSvg, "Download SVG"],
   ]) {
     button.setAttribute("aria-label", `${action} for ${icon.name}`);
@@ -118,50 +110,12 @@ function createCard(icon) {
     }
   });
 
-  for (const [button, format, confirmation] of [
-    [copyPngUrl, "png", "PNG URL copied. Paste it into Notion’s Upload tab."],
-    [copySvgUrl, "svg", "SVG URL copied."],
-  ]) {
-    button.addEventListener("click", async () => {
-      if (!presets.some(([, preset]) => preset === colour)) {
-        showStatus(status, "Choose a preset colour for a hosted URL, or download this custom colour.");
-        return;
-      }
-
-      const path = hostedImagePath(icon, iconStyle.value, colour, format);
-      const url = new URL(path, galleryUrl).href;
-      try {
-        await navigator.clipboard.writeText(url);
-        showStatus(status, confirmation);
-      } catch {
-        showStatus(status, `Copy this URL: ${url}`);
-      }
-    });
-  }
-
-  copyEmojiName.addEventListener("click", async () => {
-    const name = iconName(icon);
-    try {
-      await navigator.clipboard.writeText(name);
-      showStatus(status, `Copied ${name}. Paste it into Notion’s Emoji name field.`);
-    } catch {
-      showStatus(status, `Emoji name: ${name}`);
-    }
-  });
-
   copySvg.addEventListener("click", async () => {
-    const markup = svg(icon);
+    const bytes = new TextEncoder().encode(svg(icon));
+    const encodedSvg = btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
     try {
-      if (navigator.clipboard?.write && globalThis.ClipboardItem?.supports?.("image/svg+xml")) {
-        await navigator.clipboard.write([new ClipboardItem({
-          "image/svg+xml": new Blob([markup], { type: "image/svg+xml" }),
-          "text/plain": new Blob([markup], { type: "text/plain" }),
-        })]);
-        showStatus(status, "Copied SVG image and markup to clipboard.");
-      } else {
-        await navigator.clipboard.writeText(markup);
-        showStatus(status, "Copied SVG markup to clipboard.");
-      }
+      await navigator.clipboard.writeText(`data:image/svg+xml;base64,${encodedSvg}`);
+      showStatus(status, "SVG data URL copied.");
     } catch {
       showStatus(status, "Clipboard access was blocked. Use SVG download.", true);
     }

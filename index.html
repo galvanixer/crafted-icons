@@ -6,7 +6,7 @@
   <title>Crafted Icons</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="icons.js"></script>
-  <script defer src="gallery.js"></script>
+  <script defer src="gallery.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -51,7 +51,7 @@
     <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
     <p class="meta" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
-    <p class="help">For a Notion emoji, paste the PNG URL into Upload, then use Copy emoji name and paste it into the Emoji name field.</p>
+    <p class="help">In Notion, open the icon picker’s Upload tab and paste the link from Copy SVG.</p>
   </main>
 
   <template id="icon-card">
@@ -61,9 +61,7 @@
       <div class="desc"></div>
       <div class="buttons">
         <button class="primary" type="button">Copy PNG</button>
-        <button type="button" title="Copy a public PNG link to paste into Notion">Copy PNG URL</button>
-        <button type="button" title="Copy a public SVG link for a preset colour">Copy SVG URL</button>
-        <button type="button" title="Copy vector artwork for apps that accept SVG from the clipboard">Copy SVG markup</button>
+        <button type="button" title="Copy the SVG as a data URL">Copy SVG</button>
         <button type="button">PNG</button>
         <button type="button">SVG</button>
       </div>
