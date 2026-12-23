@@ -1,14 +1,41 @@
-const grid = document.getElementById("grid");
+const gallery = document.getElementById("gallery");
+const categoryFilter = document.getElementById("categories");
 const cardTemplate = document.getElementById("icon-card");
 const search = document.getElementById("q");
 const count = document.getElementById("count");
 const hex = document.getElementById("hex");
 const picker = document.getElementById("picker");
+const palette = document.getElementById("palette");
 const swatches = document.getElementById("swatches");
 const size = document.getElementById("size");
 const iconStyle = document.getElementById("icon-style");
 const includeName = document.getElementById("include-name");
 let colour = defaultColour;
+let selectedCategory = "all";
+
+function readPreference(name) {
+  try {
+    return localStorage.getItem(`crafted-icons-${name}`);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(name, value) {
+  try {
+    localStorage.setItem(`crafted-icons-${name}`, value);
+  } catch {
+    // The selection still applies on the current page.
+  }
+}
+
+const categoryNames = new Map(categories);
+// An icon with a missing or misspelt category is still shown, under "Other".
+if (icons.some((icon) => !categoryNames.has(icon.category))) categoryNames.set("other", "Other");
+
+function categoryOf(icon) {
+  return categoryNames.has(icon.category) ? icon.category : "other";
+}
 
 function svg(icon, pixels = 280, ink = colour) {
   return renderIconSvg(icon, iconStyle.value, pixels, ink);
@@ -70,7 +97,6 @@ function createCard(icon) {
   const card = cardTemplate.content.firstElementChild.cloneNode(true);
   const art = card.querySelector(".art");
   art.innerHTML = svg(icon);
-  art.style.backgroundColor = colour === "#FFFFFF" ? "#344054" : "";
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
   const [copy, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
@@ -144,28 +170,79 @@ function createCard(icon) {
   return card;
 }
 
+function createSection(name, members) {
+  const section = document.createElement("section");
+  section.className = "category";
+  const heading = document.createElement("h2");
+  heading.textContent = name;
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  grid.append(...members.map(createCard));
+  section.append(heading, grid);
+  return section;
+}
+
 function render() {
   const query = search.value.toLowerCase().trim();
   const matches = icons.filter((icon) =>
-    `${icon.name} ${icon.key} ${icon.desc}`.toLowerCase().includes(query)
+    `${icon.name} ${icon.key} ${icon.desc} ${categoryNames.get(categoryOf(icon))}`.toLowerCase().includes(query)
   );
-  count.textContent = `${matches.length} of ${icons.length} icons · ${colour}`;
-  if (matches.length) {
-    grid.replaceChildren(...matches.map(createCard));
+  const inCategory = (id) => matches.filter((icon) => id === "all" || categoryOf(icon) === id);
+  const shown = inCategory(selectedCategory);
+  count.textContent = `${shown.length} of ${icons.length} icons · ${colour}`;
+
+  // The number on each category follows the search, so matches elsewhere stay visible.
+  for (const button of categoryFilter.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === selectedCategory));
+    button.querySelector("span").textContent = inCategory(button.dataset.category).length;
+  }
+
+  if (shown.length) {
+    const sections = [];
+    for (const [id, name] of categoryNames) {
+      const members = shown.filter((icon) => categoryOf(icon) === id);
+      if (members.length) sections.push(createSection(name, members));
+    }
+    gallery.replaceChildren(...sections);
   } else {
+    const isEmpty = selectedCategory !== "all" && !icons.some((icon) => categoryOf(icon) === selectedCategory);
+    const place = selectedCategory === "all" ? "" : ` in ${categoryNames.get(selectedCategory)}`;
     const message = document.createElement("p");
-    message.textContent = "No matching icons.";
-    grid.replaceChildren(message);
+    message.textContent = isEmpty ? `No icons${place} yet.` : `No matching icons${place}.`;
+    gallery.replaceChildren(message);
   }
 }
 
+function previewBackground(ink) {
+  const [red, green, blue] = ink.slice(1).match(/../g).map((hex) => {
+    const channel = parseInt(hex, 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  // Use a contrasting preview surface when the ink is too close to the theme's surface.
+  if (luminance < 0.16) return "light";
+  if (luminance > 0.26) return "dark";
+  return "auto";
+}
+
+function normalizeColour(value) {
+  const match = /^#?([0-9a-f]{6})$/i.exec(value.trim());
+  return match ? `#${match[1].toUpperCase()}` : null;
+}
+
 function setColour(value) {
-  const normalized = value.trim().replace(/^#?([0-9a-f]{6})$/i, "#$1");
-  if (!/^#[0-9a-f]{6}$/i.test(normalized)) {
+  const normalized = normalizeColour(value);
+  if (!normalized) {
     hex.setAttribute("aria-invalid", "true");
     return;
   }
-  colour = normalized.toUpperCase();
+  colour = normalized;
+  savePreference("colour", colour);
+  renderColour();
+}
+
+function renderColour() {
+  gallery.dataset.preview = previewBackground(colour);
   hex.value = colour;
   hex.removeAttribute("aria-invalid");
   picker.value = colour.toLowerCase();
@@ -175,19 +252,40 @@ function setColour(value) {
   render();
 }
 
-for (const [name, value] of presets) {
+function renderSwatches() {
+  const buttons = palettes[palette.value].map(([name, value]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "swatch";
+    button.dataset.colour = value;
+    button.style.backgroundColor = value;
+    button.title = `${name} ${value}`;
+    button.setAttribute("aria-label", button.title);
+    button.setAttribute("aria-pressed", String(value === colour));
+    button.addEventListener("click", () => setColour(value));
+    return button;
+  });
+  swatches.replaceChildren(...buttons);
+}
+
+for (const [id, name] of [["all", "All"], ...categoryNames]) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "swatch";
-  button.dataset.colour = value;
-  button.style.backgroundColor = value;
-  button.title = `${name} ${value}`;
-  button.setAttribute("aria-label", button.title);
-  button.addEventListener("click", () => setColour(value));
-  swatches.append(button);
+  button.dataset.category = id;
+  button.append(name, document.createElement("span"));
+  button.addEventListener("click", () => {
+    selectedCategory = id;
+    render();
+  });
+  categoryFilter.append(button);
 }
 
 picker.addEventListener("input", () => setColour(picker.value));
+palette.addEventListener("change", () => {
+  savePreference("palette", palette.value);
+  renderSwatches();
+});
+size.addEventListener("change", () => savePreference("size", size.value));
 hex.addEventListener("input", () => setColour(hex.value));
 hex.addEventListener("blur", () => {
   hex.value = colour;
@@ -196,4 +294,13 @@ hex.addEventListener("blur", () => {
 document.getElementById("reset").addEventListener("click", () => setColour(defaultColour));
 search.addEventListener("input", render);
 iconStyle.addEventListener("change", render);
-setColour(defaultColour);
+
+for (const select of [palette, size]) {
+  const savedValue = readPreference(select.id);
+  if (Array.from(select.options).some((option) => option.value === savedValue)) {
+    select.value = savedValue;
+  }
+}
+colour = normalizeColour(readPreference("colour") ?? "") ?? defaultColour;
+renderSwatches();
+renderColour();

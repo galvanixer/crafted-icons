@@ -4,14 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crafted Icons</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="icons.js"></script>
-  <script defer src="gallery.js?v=2"></script>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="icons.js?v=5"></script>
+  <script defer src="gallery.js?v=8"></script>
 </head>
 <body>
   <main>
-    <h1>Crafted Icons</h1>
-    <p>Original, physics-inspired icons for Notion and other documents.</p>
+    <header class="page-header">
+      <div>
+        <h1>Crafted Icons</h1>
+        <p>Original, physics-inspired icons for Notion and other documents.</p>
+      </div>
+      <label class="field">
+        Appearance
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </header>
     <div class="controls">
       <label class="field search">
         Search
@@ -25,6 +38,14 @@
           <button id="reset" type="button" title="Reset to Arcsecond Violet">Reset</button>
         </div>
       </div>
+      <label class="field">
+        Palette
+        <select id="palette" aria-controls="swatches">
+          <option value="default">Default</option>
+          <option value="dark2_8">Dark2_8</option>
+          <option value="productivity_pad">Productivity Pad</option>
+        </select>
+      </label>
       <label class="field">
         Icon style
         <select id="icon-style">
@@ -49,8 +70,9 @@
       Include icon name when copying PNG
     </label>
     <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
+    <div class="categories" id="categories" role="group" aria-label="Categories"></div>
     <p class="meta" id="count" aria-live="polite"></p>
-    <div class="grid" id="grid"></div>
+    <div id="gallery"></div>
     <p class="help">In Notion, open the icon picker’s Upload tab and paste the link from Copy SVG.</p>
   </main>
 
