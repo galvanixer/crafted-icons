@@ -1,3 +1,15 @@
+const defaultColour = "#5A3FD6";
+const presets = [
+  ["Arcsecond Violet", defaultColour],
+  ["Black", "#202939"],
+  ["Grey", "#787774"],
+  ["Blue", "#337EA9"],
+  ["Green", "#448361"],
+  ["Red", "#D44C47"],
+  ["Amber", "#CB912F"],
+  ["White", "#FFFFFF"],
+];
+
 const icons = [
   {
     "key": "lrbhqm-counterflow",
@@ -51,3 +63,19 @@ const icons = [
       '<circle cx="64" cy="76" r="11.5" fill="#5A3FD6"/>'
   }
 ];
+
+function renderIconSvg(icon, style, pixels, ink) {
+  const body = style === "small"
+    ? icon.smallBody ?? icon.body.replaceAll('stroke-width="3.6"', 'stroke-width="5"')
+    : icon.body;
+  const artwork = body.replaceAll(defaultColour, ink);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels}" height="${pixels}" viewBox="0 0 100 100">${artwork}</svg>`;
+}
+
+function hostedSvgPath(icon, style, ink) {
+  return `svg/${style}/${ink.slice(1).toLowerCase()}/${icon.key}.svg`;
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { hostedSvgPath, icons, presets, renderIconSvg };
+}

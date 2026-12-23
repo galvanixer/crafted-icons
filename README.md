@@ -14,7 +14,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local gallery](http://127.0.0.1:8000/). Search an icon and choose a colour. Use **Copy PNG** for a transparent image or **Copy SVG markup** for the SVG source. Browsers that support SVG images on the clipboard also receive the vector image. The **PNG** and **SVG** buttons download files.
 
-For the Notion page icon picker, upload a downloaded PNG or paste with **Copy PNG** and **Include icon name when copying PNG** turned off. The picker can interpret pasted SVG markup as a link and reject it.
+For a Notion page icon, choose a preset colour and click **Copy SVG URL**. In Notion, click the page icon or **Add icon**, open **Upload**, and paste the URL into the image URL field. The link uses the selected **Original** or **Small (Notion)** style.
+
+For a custom hex colour, download a PNG and upload it in Notion, or use **Copy PNG** with **Include icon name when copying PNG** turned off.
 
 Choose **Small (Notion)** for icons displayed at row size. The QMC Algorithm uses wider worldlines and larger worm endpoints, the Polaron uses fewer and larger dots, and the hopping arcs are taller. **Original** exports the source artwork.
 
@@ -23,3 +25,5 @@ In both QMC styles, imaginary time runs downward and wraps from bottom to top. I
 Enable **Include icon name when copying PNG** to add the `crafted-…` name as plain text in the same clipboard item. A text field can read the name, but Notion’s icon picker still shows `image` after pasting the PNG. For a named file upload, choose **Small (Notion)** and click **PNG** to download a file named `crafted-<icon>.png`.
 
 The gallery uses plain HTML, CSS, and JavaScript. Add new designs to `icons.js` with a unique key, name, description, and SVG markup in the existing 100 × 100 view box. Use `#5A3FD6` for the parts that should respond to the colour picker.
+
+After changing the icons, styles, or colour presets, run `node scripts/export-hosted-svgs.cjs` and commit the updated files in `svg/` so GitHub Pages serves the corresponding URLs.

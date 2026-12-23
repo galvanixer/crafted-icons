@@ -1,14 +1,4 @@
-const defaultColour = "#5A3FD6";
-const presets = [
-  ["Arcsecond Violet", defaultColour],
-  ["Black", "#202939"],
-  ["Grey", "#787774"],
-  ["Blue", "#337EA9"],
-  ["Green", "#448361"],
-  ["Red", "#D44C47"],
-  ["Amber", "#CB912F"],
-  ["White", "#FFFFFF"],
-];
+const galleryUrl = "https://galvanixer.github.io/crafted-icons/";
 
 const grid = document.getElementById("grid");
 const cardTemplate = document.getElementById("icon-card");
@@ -23,11 +13,7 @@ const includeName = document.getElementById("include-name");
 let colour = defaultColour;
 
 function svg(icon, pixels = 280, ink = colour) {
-  const body = iconStyle.value === "small"
-    ? icon.smallBody ?? icon.body.replaceAll('stroke-width="3.6"', 'stroke-width="5"')
-    : icon.body;
-  const artwork = body.replaceAll(defaultColour, ink);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels}" height="${pixels}" viewBox="0 0 100 100">${artwork}</svg>`;
+  return renderIconSvg(icon, iconStyle.value, pixels, ink);
 }
 
 function iconName(icon) {
@@ -89,11 +75,11 @@ function createCard(icon) {
   art.style.backgroundColor = colour === "#FFFFFF" ? "#344054" : "";
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
-  const [copy, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
+  const [copy, copySvgUrl, copySvg, downloadPng, downloadSvg] = card.querySelectorAll("button");
   const status = card.querySelector(".status");
 
   for (const [button, action] of [
-    [copy, "Copy PNG"], [copySvg, "Copy SVG markup"],
+    [copy, "Copy PNG"], [copySvgUrl, "Copy SVG URL"], [copySvg, "Copy SVG markup"],
     [downloadPng, "Download PNG"], [downloadSvg, "Download SVG"],
   ]) {
     button.setAttribute("aria-label", `${action} for ${icon.name}`);
@@ -123,6 +109,21 @@ function createCard(icon) {
       showStatus(status, "Clipboard access was blocked. Use PNG download.", true);
     } finally {
       copy.disabled = false;
+    }
+  });
+
+  copySvgUrl.addEventListener("click", async () => {
+    if (!presets.some(([, preset]) => preset === colour)) {
+      showStatus(status, "Choose a preset colour for a hosted SVG URL, or download this custom colour.");
+      return;
+    }
+
+    const url = new URL(hostedSvgPath(icon, iconStyle.value, colour), galleryUrl).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      showStatus(status, "SVG URL copied. Paste it into Notion’s Upload tab.");
+    } catch {
+      showStatus(status, `Copy this URL: ${url}`);
     }
   });
 
