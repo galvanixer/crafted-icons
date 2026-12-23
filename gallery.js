@@ -1,5 +1,6 @@
 const gallery = document.getElementById("gallery");
 const categoryFilter = document.getElementById("categories");
+const compactView = document.getElementById("compact-view");
 const cardTemplate = document.getElementById("icon-card");
 const search = document.getElementById("q");
 const count = document.getElementById("count");
@@ -100,6 +101,14 @@ function createCard(icon) {
   const card = cardTemplate.content.firstElementChild.cloneNode(true);
   const art = card.querySelector(".art");
   art.innerHTML = svg(icon);
+  if (iconStyle.value === "small") {
+    const rowSize = 16;
+    const preview = document.createElement("span");
+    preview.className = "row-preview";
+    preview.innerHTML = `${svg(icon, rowSize)}<span>${rowSize} px</span>`;
+    art.classList.add("has-row-preview");
+    art.append(preview);
+  }
   card.querySelector(".name").textContent = icon.name;
   card.querySelector(".desc").textContent = icon.desc;
   const favorite = card.querySelector(".favorite-toggle");
@@ -327,6 +336,10 @@ palette.addEventListener("change", () => {
   renderSwatches();
 });
 size.addEventListener("change", () => savePreference("size", size.value));
+compactView.addEventListener("click", () => {
+  const active = gallery.classList.toggle("compact-view");
+  compactView.setAttribute("aria-pressed", String(active));
+});
 hex.addEventListener("input", () => setColour(hex.value));
 hex.addEventListener("blur", () => {
   hex.value = colour;

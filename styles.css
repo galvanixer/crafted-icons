@@ -46,12 +46,53 @@ p {
   margin:0;
 }
 
+.header-controls {
+  display:flex;
+  align-items:end;
+  gap:8px;
+}
+
+#compact-view {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+}
+
+#compact-view[aria-pressed=true] {
+  color:Canvas;
+  background:CanvasText;
+  border-color:CanvasText;
+}
+
+.compact-view-icon {
+  display:grid;
+  grid-template-columns:repeat(2,6px);
+  gap:2px;
+  height:16px;
+}
+
+.compact-view-icon::before,
+.compact-view-icon::after {
+  content:"";
+  background:repeating-linear-gradient(to bottom,currentColor 0 4px,transparent 4px 6px);
+}
+
 .controls {
   display:flex;
   gap:12px;
   flex-wrap:wrap;
   align-items:end;
-  margin:18px 0 10px;
+  margin-bottom:12px;
+}
+
+.control-group {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:8px;
+  max-width:100%;
 }
 
 .field {
@@ -64,7 +105,7 @@ p {
 
 .search {
   flex:1;
-  min-width:170px;
+  min-width:min(100%,170px);
 }
 
 input,select,button {
@@ -76,7 +117,9 @@ input,select,button {
   padding:8px 10px;
 }
 
-.controls :is(input,select,button),
+.controls select,
+.color-row :is(input,button),
+.search input,
 .page-header select {
   height:36px;
 }
@@ -120,9 +163,31 @@ input[type=color] {
   place-items:center;
 }
 
-.art svg {
+.art > svg {
   width:90px;
   height:90px;
+}
+
+.art.has-row-preview {
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:8px;
+  padding-inline:12px;
+}
+
+.row-preview {
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  font-size:11px;
+  color:light-dark(#344054,#E4E7EC);
+}
+
+[data-preview="light"] .row-preview {
+  color:#344054;
+}
+
+[data-preview="dark"] .row-preview {
+  color:#E4E7EC;
 }
 
 .name {
@@ -169,8 +234,9 @@ button {
 
 button.primary {
   color:white;
-  background:#5A3FD6;
-  border-color:#5A3FD6;
+  background:#000;
+  border-color:#000;
+  border-color:light-dark(#000,#666);
 }
 
 button:focus-visible,input:focus-visible,select:focus-visible {
@@ -184,6 +250,14 @@ button:focus-visible,input:focus-visible,select:focus-visible {
   min-height:30px;
   line-height:1.45;
   overflow-wrap:anywhere;
+}
+
+.compact-view :is(.desc,.favorite-toggle,.download-button) {
+  display:none;
+}
+
+.compact-view .status {
+  min-height:0;
 }
 
 .status.error {
@@ -201,7 +275,7 @@ button:focus-visible,input:focus-visible,select:focus-visible {
   gap:6px;
   align-items:center;
   flex-wrap:wrap;
-  margin:0 0 15px;
+  min-height:36px;
 }
 
 .swatch {
@@ -255,11 +329,20 @@ main {
   font-size: 13px;
 }
 
+.gallery-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin:18px 0 12px;
+}
+
 .categories {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 12px;
+  max-width: 100%;
 }
 
 .categories button[aria-pressed=true] {
@@ -292,5 +375,5 @@ main {
   align-items: center;
   gap: 6px;
   width: fit-content;
-  margin-bottom: 12px;
+  min-height: 36px;
 }

@@ -22,9 +22,13 @@ The gallery remembers your palette, icon colour, and PNG size in the browser you
 
 Click the star on an icon to save it in this browser. The star beside **All** filters the gallery to your saved icons.
 
+Use the grid icon beside **Appearance** to toggle **Compact view**. It shows each icon, its name, and the **Copy PNG** and **Copy SVG** buttons.
+
 For a Notion page icon, click **Copy SVG**, open the page icon picker’s **Upload** tab, and paste the data URL.
 
 For a custom hex colour, download a PNG and upload it in Notion, or use **Copy PNG** with **Include icon name when copying PNG** turned off.
+
+In **Small (Notion)**, each card also shows a 16 px preview so you can check the icon at row size.
 
 Choose **Small (Notion)** for icons displayed at row size. The QMC Algorithm uses wider worldlines and larger worm endpoints, the Polaron uses fewer and larger dots, the hopping icon uses taller, bolder arcs and a straight chain in place of the lattice wells, the excitonic icon uses larger dots and straight lines in place of its lattice waves, the FT XY Model uses a bold vortex and antivortex, one inside the other, in place of its ring of spins, the quantum mixtures icon uses fewer, larger particles and leaves out the long-range hopping arcs, the Transbose icon uses fewer, larger dots and leaves out the lattice lines and matrix brackets, the quantitative research icon uses a wider graph line and one plain pale area in place of the fading bands, the conference icon uses a larger speaker and leaves out the podium and the slide content, the job search icon uses a bolder magnifying glass and a plain briefcase without the clasp, the learning icon uses larger dots and leaves out the open dots and their lighter links, the referee icon shows only the verdict square and leaves out the manuscript behind it, the administrative tasks icon uses a larger stamp above a single bold line and leaves out the page behind it, the paper a week icon uses a solid page with two lines and leaves out the plot, and the 1 arcsecond icon uses one solid beam and a plain pale arc in place of the fading steps. **Original** has finer detail for larger sizes.
 

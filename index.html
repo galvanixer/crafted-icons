@@ -6,9 +6,9 @@
   <title>Crafted Icons</title>
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=15">
   <script defer src="icons.js?v=5"></script>
-  <script defer src="gallery.js?v=9"></script>
+  <script defer src="gallery.js?v=11"></script>
 </head>
 <body>
   <main>
@@ -17,20 +17,28 @@
         <h1>Crafted Icons</h1>
         <p>Original, physics-inspired icons for Notion and other documents.</p>
       </div>
-      <label class="field">
-        Appearance
-        <select id="theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <div class="header-controls">
+        <label class="field">
+          Appearance
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <button id="compact-view" type="button" aria-label="Compact view" title="Compact view" aria-controls="gallery" aria-pressed="false">
+          <span class="compact-view-icon" aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
-    <div class="controls">
+    <div class="gallery-controls">
       <label class="field search">
         Search
         <input id="q" type="search" placeholder="Search projects or concepts">
       </label>
+      <div class="categories" id="categories" role="group" aria-label="Categories"></div>
+    </div>
+    <div class="controls">
       <div class="field">
         <label for="picker">Icon colour</label>
         <div class="color-row">
@@ -39,14 +47,17 @@
           <button id="reset" type="button" title="Reset to Arcsecond Violet">Reset</button>
         </div>
       </div>
-      <label class="field">
-        Palette
-        <select id="palette" aria-controls="swatches">
-          <option value="default">Default</option>
-          <option value="dark2_8">Dark2_8</option>
-          <option value="productivity_pad">Productivity Pad</option>
-        </select>
-      </label>
+      <div class="control-group" role="group" aria-label="Palette controls">
+        <label class="field">
+          Palette
+          <select id="palette" aria-controls="swatches">
+            <option value="default">Default</option>
+            <option value="dark2_8">Dark2_8</option>
+            <option value="productivity_pad">Productivity Pad</option>
+          </select>
+        </label>
+        <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
+      </div>
       <label class="field">
         Icon style
         <select id="icon-style">
@@ -54,24 +65,24 @@
           <option value="small">Small (Notion)</option>
         </select>
       </label>
-      <label class="field">
-        PNG size
-        <select id="size">
-          <option value="64">64 × 64</option>
-          <option value="128">128 × 128</option>
-          <option value="256">256 × 256</option>
-          <option value="280" selected>280 × 280</option>
-          <option value="512">512 × 512</option>
-          <option value="1024">1024 × 1024</option>
-        </select>
-      </label>
+      <div class="control-group" role="group" aria-label="PNG controls">
+        <label class="field">
+          PNG size
+          <select id="size">
+            <option value="64">64 × 64</option>
+            <option value="128">128 × 128</option>
+            <option value="256">256 × 256</option>
+            <option value="280" selected>280 × 280</option>
+            <option value="512">512 × 512</option>
+            <option value="1024">1024 × 1024</option>
+          </select>
+        </label>
+        <label class="clipboard-option">
+          <input id="include-name" type="checkbox">
+          Include icon name when copying PNG
+        </label>
+      </div>
     </div>
-    <label class="clipboard-option">
-      <input id="include-name" type="checkbox">
-      Include icon name when copying PNG
-    </label>
-    <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
-    <div class="categories" id="categories" role="group" aria-label="Categories"></div>
     <p class="meta" id="count" aria-live="polite"></p>
     <div id="gallery"></div>
     <p class="help">In Notion, open the icon picker’s Upload tab and paste the link from Copy SVG.</p>
@@ -88,8 +99,8 @@
       <div class="buttons">
         <button class="primary" type="button">Copy PNG</button>
         <button type="button" title="Copy the SVG as a data URL">Copy SVG</button>
-        <button type="button">PNG</button>
-        <button type="button">SVG</button>
+        <button class="download-button" type="button">PNG</button>
+        <button class="download-button" type="button">SVG</button>
       </div>
       <div class="status" role="status"></div>
     </article>
