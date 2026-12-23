@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crafted Icons</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="icons.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Crafted Icons</h1>
+    <p>Original, physics-inspired icons for Notion and other documents.</p>
+    <div class="controls">
+      <label class="field search">
+        Search
+        <input id="q" type="search" placeholder="Search projects or concepts">
+      </label>
+      <div class="field">
+        <label for="picker">Icon colour</label>
+        <div class="color-row">
+          <input id="picker" type="color" value="#5a3fd6">
+          <input id="hex" value="#5A3FD6" maxlength="7" aria-label="Hex colour code" spellcheck="false">
+          <button id="reset" type="button" title="Reset to Arcsecond Violet">Reset</button>
+        </div>
+      </div>
+      <label class="field">
+        Icon style
+        <select id="icon-style">
+          <option value="original" selected>Original</option>
+          <option value="small">Small (Notion)</option>
+        </select>
+      </label>
+      <label class="field">
+        PNG size
+        <select id="size">
+          <option value="64">64 × 64</option>
+          <option value="128">128 × 128</option>
+          <option value="256">256 × 256</option>
+          <option value="280" selected>280 × 280</option>
+          <option value="512">512 × 512</option>
+          <option value="1024">1024 × 1024</option>
+        </select>
+      </label>
+    </div>
+    <label class="clipboard-option">
+      <input id="include-name" type="checkbox">
+      Include icon name when copying PNG
+    </label>
+    <div class="swatches" id="swatches" role="group" aria-label="Colour presets"></div>
+    <p class="meta" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="help">For a named Notion emoji, choose Small (Notion), download PNG, then select that file in Notion’s Upload tab.</p>
+  </main>
+
+  <template id="icon-card">
+    <article class="card">
+      <div class="art" aria-hidden="true"></div>
+      <div class="name"></div>
+      <div class="desc"></div>
+      <div class="buttons">
+        <button class="primary" type="button">Copy PNG</button>
+        <button type="button" title="Copy vector artwork for apps that accept SVG from the clipboard">Copy SVG markup</button>
+        <button type="button">PNG</button>
+        <button type="button">SVG</button>
+      </div>
+      <div class="status" role="status"></div>
+    </article>
+  </template>
+</body>
+</html>
