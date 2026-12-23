@@ -30,7 +30,6 @@ body {
   padding:20px;
   color:CanvasText;
   background:Canvas;
-  background:light-dark(#F6F5EF,Canvas);
 }
 
 h1 {
